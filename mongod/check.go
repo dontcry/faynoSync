@@ -391,11 +391,12 @@ func (c *appRepository) CheckLatestVersion(appName, currentVersion, channelName,
 				// Get artifacts for required version, filtered by platform and arch
 				for _, artifact := range requiredApp.Artifacts {
 					if artifact.Platform == platformMeta.ID && artifact.Arch == archMeta.ID {
-						artifacts = append(artifacts, Artifact{
-							Link:      artifact.Link,
-							Package:   artifact.Package,
-							Signature: artifact.Signature,
-						})
+					artifacts = append(artifacts, Artifact{
+						Link:      artifact.Link,
+						Package:   artifact.Package,
+						Signature: artifact.Signature,
+						Hashes:    artifact.Hashes,
+					})
 					}
 				}
 				return CheckResult{
@@ -427,6 +428,7 @@ func (c *appRepository) CheckLatestVersion(appName, currentVersion, channelName,
 					Link:      artifact.Link,
 					Package:   artifact.Package,
 					Signature: artifact.Signature,
+					Hashes:    artifact.Hashes,
 				})
 			}
 		}

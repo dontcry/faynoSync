@@ -199,6 +199,8 @@ func BuildArtifactUrls(artifacts []db.Artifact, platform, arch string) map[strin
 		var key string
 		if artifact.Package == "" {
 			key = "update_url"
+		} else if pkg == "patch" {
+			key = "patch_url"
 		} else if artifact.Package != "" && artifact.Link != "" {
 			key = "update_url_" + pkg
 		}
@@ -207,6 +209,11 @@ func BuildArtifactUrls(artifacts []db.Artifact, platform, arch string) map[strin
 			urls[key] = artifact.Link
 			if artifact.Signature != "" {
 				urls["signature"] = artifact.Signature
+			}
+			if pkg == "patch" && artifact.Hashes != nil {
+				if sha256, ok := artifact.Hashes["sha256"]; ok {
+					urls["patch_sha256"] = sha256
+				}
 			}
 		}
 	}

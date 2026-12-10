@@ -92,6 +92,7 @@ type Artifact struct {
 	Link      string
 	Package   string
 	Signature string
+	Hashes    map[string]string
 }
 type Changelog struct {
 	Changes string
