@@ -110,6 +110,8 @@ func BuildResponse(response gin.H, found bool, possibleRollback bool, latestVers
 	default:
 		// Default to standard response
 		logrus.Debugf("Default response: %v", response)
+		// Clients read the resolved version from this field to render the update prompt.
+		response["version"] = latestVersion
 		return response, 200
 	}
 }
